@@ -1,0 +1,20 @@
+{
+  "name": "@meeting-capture-kit/example-electron-recorder",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Minimal Electron desktop app demonstrating meeting-capture-kit",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsup && cp src/index.html dist/index.html",
+    "start": "pnpm build && electron dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "meeting-capture-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

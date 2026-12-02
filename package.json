@@ -1,0 +1,22 @@
+{
+  "name": "meeting-capture-kit-monorepo",
+  "private": true,
+  "description": "Open-source Electron desktop recording SDK for capturing meetings with speaker events and real-time transcription",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter meeting-capture-kit dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

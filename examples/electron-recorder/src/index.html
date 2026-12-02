@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>meeting-capture-kit Recorder Example</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #0f1117;
+        color: #e6edf3;
+        margin: 0;
+        padding: 24px;
+      }
+      h1 {
+        font-size: 20px;
+        margin-top: 0;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      button {
+        background: #238636;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 14px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      button.secondary {
+        background: #21262d;
+        border: 1px solid #30363d;
+      }
+      pre {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 12px;
+        min-height: 220px;
+        overflow: auto;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>meeting-capture-kit — Electron Recorder Example</h1>
+    <div class="row">
+      <button id="prep">Prepare Desktop Audio</button>
+      <button id="start" class="secondary" disabled>Start Recording</button>
+      <button id="stop" class="secondary" disabled>Stop Recording</button>
+    </div>
+    <pre id="log">Ready. Click "Prepare Desktop Audio" to test the SDK lifecycle.</pre>
+    <script>
+      const logEl = document.getElementById('log');
+      const prepBtn = document.getElementById('prep');
+      const startBtn = document.getElementById('start');
+      const stopBtn = document.getElementById('stop');
+      let currentWindowId = null;
+
+      function appendLog(label, data) {
+        const line = `[${new Date().toLocaleTimeString()}] ${label}: ${JSON.stringify(data)}`;
+        logEl.textContent += '\n' + line;
+      }
+
+      prepBtn.addEventListener('click', async () => {
+        const win = await window.meetingCapture.prepareDesktopAudio();
+        currentWindowId = win.windowId;
+        startBtn.disabled = false;
+        appendLog('prepared', win);
+      });
+
+      startBtn.addEventListener('click', async () => {
+        if (!currentWindowId) return;
+        const session = await window.meetingCapture.startRecording(currentWindowId);
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        appendLog('recording-started', session);
+      });
+
+      stopBtn.addEventListener('click', async () => {
+        if (!currentWindowId) return;
+        const session = await window.meetingCapture.stopRecording(currentWindowId);
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        appendLog('recording-stopped', session);
+      });
+
+      for (const ch of [
+        'mck:meeting-detected',
+        'mck:speaker-event',
+        'mck:transcript',
+        'mck:error',
+      ]) {
+        window.meetingCapture.onEvent(ch, (payload) => appendLog(ch, payload));
+      }
+    </script>
+  </body>
+</html>

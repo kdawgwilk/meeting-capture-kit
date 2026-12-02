@@ -1,0 +1,54 @@
+{
+  "name": "meeting-capture-kit",
+  "version": "0.0.1",
+  "description": "Open-source Electron desktop recording SDK for capturing meetings with speaker events and real-time transcription",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "electron",
+    "meeting",
+    "recording",
+    "sdk",
+    "transcription",
+    "zoom",
+    "google-meet",
+    "microsoft-teams",
+    "audio-capture"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kdawgwilk/meeting-capture-kit.git",
+    "directory": "packages/sdk"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@meeting-capture-kit/native": "workspace:*"
+  },
+  "peerDependencies": {
+    "electron": ">=28.0.0"
+  },
+  "peerDependenciesMeta": {
+    "electron": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  }
+}
